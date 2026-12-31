@@ -1,0 +1,86 @@
+:root{--vinho:#5b1224;--escuro:#35091a;--ouro:#c9a24b;--branco:#fff;--nevoa:#f8f4f5;--texto:#33141d;--sombra:0 10px 30px rgba(53,9,26,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--texto);background:var(--nevoa)}
+h1,h2,h3,.marca{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1}
+h1{font-size:clamp(2.3rem,5vw,3.8rem)}h2{font-size:2.2rem;color:var(--vinho);margin-bottom:16px}h3{font-size:1.35rem}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+svg[hidden]{display:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.menu{position:fixed;inset:0 auto 0 0;width:230px;background:var(--escuro);color:var(--branco);padding:28px 16px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.marca{font-size:1.8rem;color:var(--ouro);margin:0 8px 28px}
+.menu button{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:10px;background:none;color:var(--branco);cursor:pointer;transition:background .25s}
+.menu button:hover{background:#ffffff14}
+.menu button.ativo{background:var(--vinho);box-shadow:inset 3px 0 var(--ouro)}
+.menu svg{color:var(--ouro)}
+.app{margin-left:230px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 32px;background:var(--branco);border-bottom:1px solid #c9a24b66}
+main{max-width:1100px;margin:auto;padding:28px 32px 60px}
+.tela{display:none}.tela.ativa{display:block;animation:surgir .35s ease}
+
+.btn{background:var(--vinho);color:var(--branco);border:1px solid var(--vinho);border-radius:9px;padding:9px 18px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:var(--sombra);transform:translateY(-1px)}.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:var(--escuro)}
+.btn.contorno{background:var(--branco);color:var(--vinho);border-color:var(--ouro)}
+
+.hero{background:var(--vinho);color:var(--branco);padding:56px 44px;border-radius:18px;border:1px solid var(--ouro);outline:1px solid #c9a24b80;outline-offset:-10px;box-shadow:var(--sombra)}
+.hero p{margin:14px 0 24px;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.stats div,.cartao,.card{background:var(--branco);border-radius:12px;box-shadow:var(--sombra)}
+.stats div{padding:18px;border-bottom:3px solid var(--ouro)}
+.stats strong{display:block;font:700 2.6rem "Cormorant Garamond",serif;color:var(--vinho)}
+
+input:not([type=checkbox]),select{border:1px solid #c9a24b99;border-radius:9px;padding:10px 12px;background:var(--branco);min-width:0}
+.busca{display:flex;gap:8px;flex-wrap:wrap}.busca input{flex:1 1 220px}
+.vazio{text-align:center;padding:32px;color:var(--vinho)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.card{padding:14px;display:flex;flex-direction:column;gap:8px;text-align:center;animation:surgir .35s ease}
+.card .capa{width:120px;height:180px;margin:auto;cursor:pointer}
+.card p{font-size:.85rem}.card h3+p{margin-bottom:auto}
+.capa{object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:5px 6px 12px #0005}
+.sem-capa{display:flex;align-items:center;justify-content:center;padding:6px;background:var(--vinho);color:var(--ouro);border:1px solid var(--ouro);font:600 .85rem/1.2 "Cormorant Garamond",serif;overflow:hidden;text-align:center}
+.esqueleto{height:290px;border-radius:12px;background:linear-gradient(100deg,#fff 30%,#f1e6e9 50%,#fff 70%) 0/200% 100%;animation:brilho 1.2s linear infinite}
+
+.check{display:inline-flex;gap:8px;margin-bottom:16px}
+.movel{background:#3d1018;border:14px solid #6b2a22;border-top-width:20px;border-radius:14px 14px 6px 6px;box-shadow:0 0 0 2px var(--ouro),var(--sombra),inset 0 0 40px #0009}
+.andar h3{color:var(--escuro);background:linear-gradient(#e6c97e,var(--ouro));display:inline-block;margin:14px 16px 0;padding:2px 16px;border-radius:4px;font-size:1.15rem}
+/* cada fileira tem 200px de livros + 22px de madeira, e o fundo se repete */
+.prateleira{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:14px;padding:0 18px;min-height:222px;background:repeating-linear-gradient(transparent 0 200px,#e0bd6a 200px 202px,#8a3d2b 202px 210px,#5a1f19 210px 222px);perspective:900px}
+.livro{display:flex;align-items:flex-end;height:200px;margin-bottom:22px;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transform-origin:bottom;transition:transform .3s,filter .3s}
+.livro:hover,.livro:focus-visible{transform:translateY(-10px) rotateY(12deg) scale(1.04);filter:brightness(1.1)}
+.lombada{height:var(--h);width:var(--e);background:linear-gradient(90deg,#0006,#ffffff26 45%,#0003),var(--cor);border-top:4px double var(--ouro);border-bottom:4px double var(--ouro);color:#f3dfa8;writing-mode:vertical-rl;font:600 .75rem/var(--e) "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:4px;border-radius:3px 0 0 3px}
+.livro .capa{height:var(--h);width:calc(var(--h)*.66);border-radius:0 3px 3px 0;box-shadow:8px 2px 10px #000a}
+.entra{animation:entrar .7s cubic-bezier(.2,1.3,.4,1)}
+.sai{animation:sair .45s forwards}
+.nada{width:100%;height:200px;margin-bottom:22px;display:flex;align-items:flex-end;justify-content:center;gap:5px;color:#f3dfa8;padding-bottom:2px;position:relative}
+.nada i{width:16px;height:90px;border:1px dashed var(--ouro);opacity:.6}.nada i:nth-child(2){height:112px}.nada i:nth-child(3){height:78px;transform:rotate(12deg);transform-origin:bottom right}
+.nada span{position:absolute;top:36px;text-align:center;padding:0 12px}
+
+dialog{margin:auto;width:min(640px,94vw);max-height:90dvh;border:1px solid var(--ouro);border-radius:16px;padding:26px;box-shadow:0 30px 80px #0008;color:var(--texto)}
+dialog[open]{animation:surgir .3s ease}dialog::backdrop{background:#2408119e;backdrop-filter:blur(3px)}
+.ficha{display:flex;gap:22px}.ficha .capa{width:140px;height:210px;flex:none}
+.info{font-size:.85rem;margin:8px 0}.desc{margin:18px 0;max-height:220px;overflow:auto}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}.acoes .ativo{background:var(--ouro);border-color:var(--ouro);color:var(--escuro)}
+.cartao{padding:24px;max-width:420px;display:grid;gap:14px}.cartao label{display:grid;gap:4px}
+/* o aviso usa popover para aparecer por cima do painel de detalhes */
+#toast{position:fixed;inset:auto auto 96px 50%;translate:-50% 0;margin:0;background:var(--escuro);color:#fff;border:1px solid var(--ouro);padding:10px 18px;border-radius:30px;width:max-content;max-width:90vw;pointer-events:none}
+#toast:popover-open{animation:surgir .3s}
+
+@keyframes surgir{from{opacity:0;transform:translateY(8px)}}
+@keyframes entrar{from{opacity:0;transform:translateY(-60px)}}
+@keyframes sair{to{opacity:0;transform:translateY(-50px) scale(.8)}}
+@keyframes brilho{to{background-position:-200% 0}}
+@media(max-width:800px){
+  .menu{inset:auto 0 0 0;width:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .marca{display:none}.menu button{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 12px}.menu button.ativo{box-shadow:inset 0 3px var(--ouro)}
+  .app{margin:0}header,main{padding-inline:16px}main{padding-bottom:110px}
+  .stats{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 24px}
+  .movel{border-width:8px}.ficha{flex-direction:column;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+
+/* estrela dos favoritos, no canto da capa */
+.livro{position:relative}
+.estrela{position:absolute;right:4px;bottom:calc(var(--h) - 24px);color:#f2c94c;font-size:1.35rem;line-height:1;text-shadow:0 0 2px #000,0 1px 4px #000c;pointer-events:none}
