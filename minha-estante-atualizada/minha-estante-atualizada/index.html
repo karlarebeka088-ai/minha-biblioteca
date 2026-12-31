@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Estante</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/CSS/leitor.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M3 20h18M6 20V5h3v15M11 20V7h3v13M15 8l3-1 3 12-3 1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></symbol>
+</svg>
+
+<nav class="menu" aria-label="Principal">
+  <p class="marca">Minha Estante</p>
+  <button data-ir="inicio"><svg><use href="#i-home"/></svg>Início</button>
+  <button data-ir="pesquisa"><svg><use href="#i-search"/></svg>Pesquisar</button>
+  <button data-ir="estante"><svg><use href="#i-shelf"/></svg>Estante</button>
+  <button data-ir="perfil"><svg><use href="#i-user"/></svg>Perfil</button>
+</nav>
+
+<div class="app">
+  <header><span id="saudacao">Boas leituras</span><button class="btn contorno" data-ir="pesquisa">Adicionar livro</button></header>
+  <main>
+    <section id="inicio" class="tela">
+      <div class="hero">
+        <h1>Sua biblioteca, do seu jeito.</h1>
+        <p>Encontre obras e autores, guarde na estante e acompanhe cada leitura.</p>
+        <button class="btn ouro" data-ir="estante">Abrir minha estante</button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section id="pesquisa" class="tela">
+      <h2>Pesquisar</h2>
+      <form id="form-busca" class="busca">
+        <select id="tipo-busca" aria-label="Pesquisar por"><option value="intitle">Título</option><option value="inauthor">Autor</option></select>
+        <input id="termo" type="search" placeholder="Ex.: Dom Casmurro ou Clarice Lispector" required aria-label="Termo de pesquisa">
+        <button class="btn">Pesquisar</button>
+      </form>
+      <p id="aviso" class="vazio" role="status">Digite um título ou o nome de um autor.</p>
+      <div id="resultados" class="grade"></div>
+    </section>
+
+    <section id="estante" class="tela">
+      <h2>Minha estante</h2>
+      <p><button type="button" class="btn" id="importar">Importar EPUB</button>
+      <input type="file" id="arquivo-epub" accept=".epub,application/epub+zip" multiple hidden></p>
+      <label class="check"><input type="checkbox" id="so-favoritos"> Mostrar só favoritos</label>
+      <div id="movel" class="movel"></div>
+    </section>
+
+    <section id="perfil" class="tela">
+      <h2>Perfil</h2>
+      <form id="form-perfil" class="cartao">
+        <label>Nome<input id="nome" maxlength="40" required></label>
+        <label>Meta de livros no ano<input id="meta" type="number" min="1" max="999"></label>
+        <button class="btn">Salvar perfil</button>
+        <p id="progresso"></p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="detalhes" aria-labelledby="d-titulo"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<dialog id="leitor" aria-label="Leitor de livros">
+  <div class="l-topo">
+    <button type="button" class="btn contorno" id="l-fechar">Voltar</button>
+    <strong id="l-titulo"></strong>
+    <select id="l-sumario" aria-label="Sumário"></select>
+    <select id="l-fonte" aria-label="Fonte"><option value="">Fonte do livro</option><option value="Georgia, serif">Serifada</option><option value="Arial, sans-serif">Sem serifa</option><option value="monospace">Monoespaçada</option></select>
+    <button type="button" class="btn contorno" id="l-menor" aria-label="Diminuir fonte">A−</button>
+    <button type="button" class="btn contorno" id="l-maior" aria-label="Aumentar fonte">A+</button>
+    <select id="l-tema" aria-label="Fundo"><option value="branco">Branco</option><option value="bege">Bege</option><option value="escuro">Escuro</option></select>
+  </div>
+  <div id="l-pagina"></div>
+  <div class="l-base">
+    <button type="button" class="btn" id="l-voltar">Anterior</button>
+    <span id="l-progresso" role="status"></span>
+    <button type="button" class="btn" id="l-avancar">Próxima</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+<script src="JS/JS/script.js"></script>
+<script src="JS/JS/leitor.js"></script>
+</body>
+</html>
